@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Adam's Office — Interactive 4-wall room portfolio featuring Wazaroo, GradRight, Studio Califate, Loose Puppets, and more." />
+  <title>Adam's Office — Interactive Room Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Cpath d='M16 46L32 16L48 46H40L32 30L24 46H16Z' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/data.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- TOP HUD BAR -->
+  <header class="hud-top">
+    <div class="hud-pill" id="hudAngle" aria-live="polite">
+      <span class="hud-dot"></span>
+      <span id="hudAngleText">0° · DESK VIEW</span>
+    </div>
+    <button class="hud-pill" id="openPhotosBtn" type="button">
+      <span aria-hidden="true">🖼</span>
+      <span>Use My Photos</span>
+    </button>
+  </header>
+
+  <!-- EDGE CHEVRON CONTROLS -->
+  <button class="nav-chevron left is-hidden" id="prevWallBtn" aria-label="Previous wall" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="nav-chevron right" id="nextWallBtn" aria-label="Next wall" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <!-- MAIN 4-WALL ROOM VIEWPORT -->
+  <main class="room-viewport" id="roomViewport">
+    <div class="room-track" id="roomTrack">
+
+      <!-- =====================================================
+           WALL 1: DESK VIEW (HERO, 0°)
+           ===================================================== -->
+      <section class="wall" id="wall-0" aria-label="Desk View">
+        <div class="wall-photo-bg" id="photoBg-0"></div>
+        <div class="ceiling-trim"></div>
+        <div class="baseboard-trim"></div>
+        <div class="kashmiri-rug"></div>
+
+        <!-- Damask Curtains Left & Right -->
+        <div class="curtain left"></div>
+        <div class="curtain right"></div>
+
+        <!-- Ambient Heater Glow -->
+        <div class="heater-ambient" id="heaterAmbient"></div>
+
+        <!-- Clickable Halogen Heater -->
+        <button class="halogen-heater" id="heaterBtn" type="button" title="Toggle halogen heater" aria-label="Toggle halogen heater" aria-pressed="true">
+          <div class="heater-grill">
+            <div class="heater-glow"></div>
+          </div>
+          <div class="heater-vent"></div>
+        </button>
+
+        <!-- Acoustic Guitar Leaning Near Left Desk Leg -->
+        <svg class="acoustic-guitar" viewBox="0 0 90 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="38" y="6" width="14" height="26" rx="3" fill="#4a2511"/>
+          <rect x="41" y="32" width="8" height="72" fill="#5c2e14"/>
+          <path d="M45 98C26 98 18 112 22 128C25 139 14 148 12 164C10 185 24 202 45 202C66 202 80 185 78 164C76 148 65 139 68 128C72 112 64 98 45 98Z" fill="#c28341" stroke="#4a2511" stroke-width="3"/>
+          <circle cx="45" cy="136" r="11" fill="#231208" stroke="#f3d299" stroke-width="2"/>
+          <rect x="33" y="168" width="24" height="6" rx="2" fill="#231208"/>
+          <line x1="43" y1="32" x2="43" y2="168" stroke="#f5e6cc" stroke-width="0.9"/>
+          <line x1="45" y1="32" x2="45" y2="168" stroke="#f5e6cc" stroke-width="0.9"/>
+          <line x1="47" y1="32" x2="47" y2="168" stroke="#f5e6cc" stroke-width="0.9"/>
+        </svg>
+
+        <!-- Center Desk Stage -->
+        <div class="desk-stage">
+          <div class="hero-header">
+            <span class="hero-badge">0° · Desk View</span>
+            <h1 class="hero-title">Hi, I’m Adam.</h1>
+            <p class="hero-subtitle">Welcome to my office</p>
+            <div class="swipe-hint">← Swipe, drag, or use arrow keys to look around →</div>
+          </div>
+
+          <div class="desk-assembly">
+            <!-- Framed Prints & 4 Tilted Polaroids -->
+            <div class="wall-art-row" aria-hidden="true">
+              <div class="art-frame">
+                <div class="art-frame-inner art-red">
+                  <div class="art-red-ring"></div>
+                </div>
+              </div>
+              <div class="polaroid-cluster">
+                <div class="polaroid" style="transform: rotate(-7deg);"><div class="polaroid-img" style="background:#3f3f46;"></div></div>
+                <div class="polaroid" style="transform: rotate(-2deg);"><div class="polaroid-img" style="background:#7c4a2d;"></div></div>
+                <div class="polaroid" style="transform: rotate(3deg);"><div class="polaroid-img" style="background:#1e3a5f;"></div></div>
+                <div class="polaroid" style="transform: rotate(7deg);"><div class="polaroid-img" style="background:#27272a;"></div></div>
+              </div>
+              <div class="art-frame">
+                <div class="art-frame-inner art-blue">
+                  <div class="art-blue-orb"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Enlarged, Elevated Wall-Mounted Philips TV -->
+            <div class="tv-mount-wrap">
+              <button class="philips-tv" id="philipsTv" type="button" title="Click to wake Philips monitor" aria-pressed="false">
+                <div class="tv-standby">
+                  <span class="tv-brand">PHILIPS</span>
+                  <span class="tv-wake-text">Click to wake</span>
+                </div>
+                <div class="tv-active-screen">
+                  <div class="tv-status-head">
+                    <span>● NOW WORKING ON</span>
+                    <span>SRINAGAR · IST</span>
+                  </div>
+                  <ul class="tv-status-list">
+                    <li class="tv-status-item"><strong>Wazaroo</strong><span>Frozen Wazwan</span></li>
+                    <li class="tv-status-item"><strong>GradRight</strong><span>SEO &amp; Graddie AI</span></li>
+                    <li class="tv-status-item"><strong>Studio Califate</strong><span>Creative &amp; Reels</span></li>
+                    <li class="tv-status-item"><strong>Loose Puppets</strong><span>“Into Me” Live</span></li>
+                  </ul>
+                  <div class="tv-status-foot">Click screen to sleep</div>
+                </div>
+                <span class="tv-led"></span>
+              </button>
+            </div>
+
+            <!-- Desk Surface, Props & Brown Hoodie Chair -->
+            <div class="desk-surface-wrap">
+              <!-- Astronaut Lamp -->
+              <svg class="astronaut-lamp" viewBox="0 0 36 52" fill="none" aria-hidden="true">
+                <rect x="8" y="30" width="20" height="18" rx="6" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1.5"/>
+                <circle cx="18" cy="18" r="12" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.5"/>
+                <ellipse cx="18" cy="18" rx="7.5" ry="6" fill="#1e293b"/>
+                <circle cx="18" cy="39" r="3" fill="#f59e0b"/>
+              </svg>
+
+              <!-- Dried Florals in Vase -->
+              <svg class="floral-vase" viewBox="0 0 44 66" fill="none" aria-hidden="true">
+                <path d="M22 40L12 14M22 40L24 8M22 40L34 18" stroke="#a16207" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="14" r="3" fill="#d97706"/>
+                <circle cx="24" cy="8" r="3.5" fill="#991b1b"/>
+                <circle cx="34" cy="18" r="2.8" fill="#ca8a04"/>
+                <path d="M14 40H30L33 64H11L14 40Z" fill="#44403c"/>
+              </svg>
+
+              <div class="desk-top"></div>
+              <div class="desk-under">
+                <div class="hoodie-chair" title="Adam's desk chair"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           WALL 2: WORK DOOR (90°) — NO CURTAIN, FLUSH TO RUG
+           ===================================================== -->
+      <section class="wall" id="wall-1" aria-label="Work Door">
+        <div class="wall-photo-bg" id="photoBg-1"></div>
+        <div class="ceiling-trim"></div>
+        <div class="baseboard-trim"></div>
+        <div class="kashmiri-rug"></div>
+
+        <!-- Right Upper Wall Emblem -->
+        <div class="wall-emblem" aria-hidden="true">
+          <div class="emblem-frame">
+            <div class="emblem-inner">
+              <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+                <path d="M8 30V11L20 23L32 11V30" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <span class="emblem-caption">WALL EMBLEM</span>
+        </div>
+
+        <!-- Full-Height Flex Column Extending Door Flush to Rug -->
+        <div class="door-wall-layout">
+          <div class="door-header">
+            <span class="hero-badge">Wall 02 · Work Door</span>
+            <h2>Pinned to the Door</h2>
+            <p>Scroll down the wooden door to explore all 7 projects. Click any pinned card to open details.</p>
+          </div>
+
+          <div class="door-flex-wrap">
+            <div class="pine-door-frame">
+              <div class="pine-door-surface">
+                <!-- Brass Handle -->
+                <div class="door-handle" aria-hidden="true">
+                  <div class="handle-plate"></div>
+                  <div class="handle-lever"></div>
+                </div>
+
+                <!-- Scrollable Pinned Cards -->
+                <div class="door-scroll-area" id="doorScrollArea">
+                  <button class="work-card card-wazaroo" data-project="wazaroo" type="button">
+                    <span class="tape"></span>
+                    <div class="work-card-meta"><span>CO-FOUNDER · D2C FOOD</span><span>01</span></div>
+                    <h3>Wazaroo</h3>
+                    <p>Ready-to-eat frozen &amp; retort Kashmiri Wazwan: Riste, Goshtab, and Haris'e.</p>
+                  </button>
+
+                  <button class="work-card card-gradright" data-project="gradright" type="button">
+                    <span class="pin pin-red"></span>
+                    <div class="work-card-meta"><span>EDTECH · GROWTH</span><span>02</span></div>
+                    <h3>GradRight</h3>
+                    <p>Content Marketing, SEO/AEO, Graddie AI &amp; organic growth engines.</p>
+                  </button>
+
+                  <button class="work-card card-califate" data-project="califate" type="button">
+                    <span class="tape" style="left:75%;"></span>
+                    <div class="work-card-meta"><span>CREATIVE STUDIO</span><span>03</span></div>
+                    <h3>Studio Califate</h3>
+                    <p>Creative, Design, Video &amp; Market Research for GLOBIS India and Pomegranate.</p>
+                  </button>
+
+                  <div class="work-card card-puppets" data-project="puppets" role="button" tabindex="0">
+                    <span class="pin pin-dark-l"></span>
+                    <span class="pin pin-dark-r"></span>
+                    <div class="work-card-meta"><span>INDIE / ALT-ROCK BAND</span><span>04</span></div>
+                    <h3>LOOSE PUPPETS</h3>
+                    <p>Single “Into Me” &amp; audio-visualizers.</p>
+                    <button class="jump-guitar-btn" id="jumpGuitarBtn" type="button">♫ Jump to Guitar Wall →</button>
+                  </div>
+
+                  <button class="work-card card-grtech" data-project="grtech" type="button">
+                    <span class="pin pin-gold"></span>
+                    <div class="work-card-meta"><span>B2B SAAS</span><span>05</span></div>
+                    <h3>GR Tech / EduNest</h3>
+                    <p>Marketing, Sales &amp; EduNest School Management System.</p>
+                  </button>
+
+                  <button class="work-card card-kani" data-project="kani" type="button">
+                    <span class="tape"></span>
+                    <div class="work-card-meta"><span>LIVE EVENT · ACTIVATION</span><span>06</span></div>
+                    <h3>Kani Fest</h3>
+                    <p>Stall canopy branding, Wazwan tasting &amp; content documentation.</p>
+                  </button>
+
+                  <button class="work-card card-shifted" data-project="shifted" type="button">
+                    <span class="pin pin-blue"></span>
+                    <div class="work-card-meta"><span>FLAGSHIP EVENT</span><span>07</span></div>
+                    <h3>ShiftED 2026</h3>
+                    <p>The Ashok Hotel, New Delhi: Admissions Shark Tank &amp; Ed Loan Arena.</p>
+                  </button>
+                </div>
+
+                <!-- Fading Scroll Indicator -->
+                <div class="door-scroll-hint" id="doorScrollHint">Scroll door ↓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           WALL 3: GUITAR WALL (MUSIC, 180°)
+           ===================================================== -->
+      <section class="wall" id="wall-2" aria-label="Guitar Wall">
+        <div class="wall-photo-bg" id="photoBg-2"></div>
+        <div class="ceiling-trim"></div>
+        <div class="baseboard-trim"></div>
+        <div class="kashmiri-rug"></div>
+
+        <!-- Overhead Spinning Ceiling Fan -->
+        <svg class="ceiling-fan" viewBox="0 0 150 56" fill="none" aria-hidden="true">
+          <rect x="72" y="0" width="6" height="24" fill="#1c1917"/>
+          <g class="fan-blades">
+            <rect x="14" y="24" width="56" height="8" rx="4" fill="#1c1917"/>
+            <rect x="80" y="24" width="56" height="8" rx="4" fill="#1c1917"/>
+            <circle cx="75" cy="28" r="9" fill="#292524"/>
+          </g>
+        </svg>
+
+        <!-- Far-Left Side Door with DL2C 5133 Plate -->
+        <div class="side-door" aria-hidden="true">
+          <div class="dl-plate">DL2C<br/>5133</div>
+        </div>
+
+        <div class="guitar-wall-content">
+          <!-- Two Interactive Stratocasters -->
+          <div class="guitars-rack">
+            <!-- Red Stratocaster with Hat on Headstock -->
+            <button class="guitar-btn" id="redGuitarBtn" type="button" title="Click to strum Red Strat (Dmaj9)">
+              <svg class="guitar-svg" viewBox="0 0 110 260" fill="none" aria-hidden="true">
+                <!-- Hat perched on headstock -->
+                <ellipse cx="55" cy="22" rx="28" ry="6" fill="#a89078"/>
+                <path d="M37 21C39 9 46 6 55 6C64 6 71 9 73 21H37Z" fill="#8c735b"/>
+                <!-- Headstock & Neck -->
+                <rect x="49" y="22" width="12" height="92" fill="#d6b48c"/>
+                <rect x="51" y="34" width="8" height="80" fill="#4a2c1d"/>
+                <!-- Red Strat Body -->
+                <path d="M55 112C35 112 24 128 28 148C30 158 18 172 18 194C18 224 34 244 56 244C78 244 92 224 90 194C88 174 78 164 82 146C86 126 74 112 55 112Z" fill="#991b1b" stroke="#450a0a" stroke-width="2.5"/>
+                <!-- White Pickguard -->
+                <path d="M40 132C35 152 30 184 44 214C56 218 72 214 78 194C74 176 68 158 70 134L40 132Z" fill="#f5f5f4"/>
+                <!-- Pickups & Bridge -->
+                <rect x="44" y="150" width="22" height="6" rx="3" fill="#d6d3d1"/>
+                <rect x="44" y="168" width="22" height="6" rx="3" fill="#d6d3d1"/>
+                <rect x="44" y="186" width="22" height="6" rx="3" fill="#d6d3d1"/>
+                <rect x="42" y="206" width="26" height="8" rx="2" fill="#a8a29e"/>
+                <!-- Strings -->
+                <line x1="53" y1="34" x2="53" y2="206" stroke="#e7e5e4" stroke-width="0.9"/>
+                <line x1="55" y1="34" x2="55" y2="206" stroke="#e7e5e4" stroke-width="0.9"/>
+                <line x1="57" y1="34" x2="57" y2="206" stroke="#e7e5e4" stroke-width="0.9"/>
+              </svg>
+              <span class="guitar-label">Strum Red Strat</span>
+            </button>
+
+            <!-- Sunburst Stratocaster -->
+            <button class="guitar-btn" id="sunburstGuitarBtn" type="button" title="Click to strum Sunburst Strat (Em9)">
+              <svg class="guitar-svg" viewBox="0 0 110 260" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="sunburstGrad" cx="50%" cy="62%" r="55%">
+                    <stop offset="0%" stop-color="#b45309"/>
+                    <stop offset="55%" stop-color="#5c1d0c"/>
+                    <stop offset="100%" stop-color="#1c120c"/>
+                  </radialGradient>
+                </defs>
+                <!-- Headstock & Neck -->
+                <path d="M46 12C46 6 58 4 64 12L62 34H48L46 12Z" fill="#d6b48c"/>
+                <rect x="49" y="34" width="12" height="80" fill="#3b2316"/>
+                <!-- Sunburst Body -->
+                <path d="M55 112C35 112 24 128 28 148C30 158 18 172 18 194C18 224 34 244 56 244C78 244 92 224 90 194C88 174 78 164 82 146C86 126 74 112 55 112Z" fill="url(#sunburstGrad)" stroke="#1c1917" stroke-width="2.5"/>
+                <!-- Dark Tortoise Pickguard -->
+                <path d="M40 132C35 152 30 184 44 214C56 218 72 214 78 194C74 176 68 158 70 134L40 132Z" fill="#291711"/>
+                <!-- Pickups & Bridge -->
+                <rect x="44" y="150" width="22" height="6" rx="3" fill="#f5f5f4"/>
+                <rect x="44" y="168" width="22" height="6" rx="3" fill="#f5f5f4"/>
+                <rect x="44" y="186" width="22" height="6" rx="3" fill="#f5f5f4"/>
+                <rect x="42" y="206" width="26" height="8" rx="2" fill="#a8a29e"/>
+                <!-- Strings -->
+                <line x1="53" y1="34" x2="53" y2="206" stroke="#e7e5e4" stroke-width="0.9"/>
+                <line x1="55" y1="34" x2="55" y2="206" stroke="#e7e5e4" stroke-width="0.9"/>
+                <line x1="57" y1="34" x2="57" y2="206" stroke="#e7e5e4" stroke-width="0.9"/>
+              </svg>
+              <span class="guitar-label">Strum Sunburst</span>
+            </button>
+          </div>
+
+          <!-- Music Showcase Card -->
+          <div class="music-card">
+            <div class="music-card-top">
+              <div>
+                <span class="hero-badge" style="background:rgba(245,158,11,0.18);color:#fde68a;margin-bottom:4px;">Wall 03 · Music</span>
+                <h2>The Guitar Wall</h2>
+              </div>
+            </div>
+
+            <div class="music-tabs" id="musicTabs" role="tablist" aria-label="Music projects">
+              <button class="music-tab active" data-band="puppets" type="button" role="tab" aria-selected="true">Loose Puppets</button>
+              <button class="music-tab" data-band="mozae" type="button" role="tab" aria-selected="false">Mozae (Mozé)</button>
+              <button class="music-tab" data-band="khayaban" type="button" role="tab" aria-selected="false">Khayaban</button>
+            </div>
+
+            <div class="music-panel-body" id="musicPanelBody">
+              <h3 id="musicBandTitle">Loose Puppets — Indie / Alt-Rock</h3>
+              <p id="musicBandDesc">Lead guitar, songwriting &amp; visualizers. Featuring the single “Into Me”, atmospheric delay-driven riffs, and high-energy live sets.</p>
+            </div>
+
+            <!-- Interactive Web Audio Ambient Arpeggio Player -->
+            <div class="player-bar">
+              <button class="play-btn" id="arpPlayBtn" type="button" aria-label="Play ambient arpeggio" aria-pressed="false">▶</button>
+              <div class="wave-wrap">
+                <div class="wave-title" id="arpTrackLabel">Loose Puppets · Dmaj9 Delay Sketch</div>
+                <canvas id="waveCanvas" width="320" height="28"></canvas>
+              </div>
+            </div>
+
+            <div class="rig-bar">
+              <strong>STUDIO RIG:</strong> Red &amp; Sunburst Stratocasters · Boss DD-3 Delay · Octave Pedal · Universal Audio Volt 2 · Logic Pro
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           WALL 4: CONTACT & LOUNGE (270°)
+           ===================================================== -->
+      <section class="wall" id="wall-3" aria-label="Contact and Lounge">
+        <div class="wall-photo-bg" id="photoBg-3"></div>
+        <div class="ceiling-trim"></div>
+        <div class="baseboard-trim"></div>
+        <div class="kashmiri-rug"></div>
+        <div class="lounge-glow"></div>
+
+        <div class="contact-stage">
+          <div class="contact-header">
+            <span class="hero-badge">Wall 04 · Contact &amp; Lounge</span>
+            <h2>Let’s Build Something</h2>
+            <p>Click any card to copy contact details directly to your clipboard.</p>
+          </div>
+
+          <div class="contact-grid">
+            <button class="contact-card" data-copy="caliph@gradright.com" type="button">
+              <div class="contact-tag"><span>Direct Email</span><span>Copy ↗</span></div>
+              <h3>Email</h3>
+              <p>caliph@gradright.com</p>
+            </button>
+
+            <button class="contact-card" data-copy="@adamcalifate" type="button">
+              <div class="contact-tag"><span>Social</span><span>Copy ↗</span></div>
+              <h3>Instagram</h3>
+              <p>@adamcalifate</p>
+            </button>
+
+            <button class="contact-card" data-copy="Studio Califate — Brand campaigns, video reels & market research (caliph@gradright.com)" type="button">
+              <div class="contact-tag"><span>Creative Studio</span><span>Copy ↗</span></div>
+              <h3>Studio Califate</h3>
+              <p>Brand campaigns, reels &amp; design systems</p>
+            </button>
+
+            <button class="contact-card" data-copy="Wazaroo — Frozen & retort Kashmiri Wazwan (Srinagar & New Delhi)" type="button">
+              <div class="contact-tag"><span>D2C Food</span><span>Copy ↗</span></div>
+              <h3>Wazaroo</h3>
+              <p>Frozen &amp; retort Kashmiri Wazwan inquiries</p>
+            </button>
+          </div>
+
+          <button class="back-desk-btn" id="backDeskBtn" type="button">← Back to Desk</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FIXED BOTTOM ROOM COMPASS -->
+  <nav class="room-compass" aria-label="Room navigation">
+    <button class="compass-btn active" data-wall="0" type="button" aria-current="step">Desk</button>
+    <button class="compass-btn" data-wall="1" type="button">Work Door</button>
+    <button class="compass-btn" data-wall="2" type="button">Guitar Wall</button>
+    <button class="compass-btn" data-wall="3" type="button">Contact</button>
+  </nav>
+
+  <!-- BACKDROP FOR DRAWER & MODAL -->
+  <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+  <!-- SLIDE-OVER PROJECT DRAWER -->
+  <aside class="project-drawer" id="projectDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-tag" id="drawerTag">PROJECT</div>
+        <h3 class="drawer-title" id="drawerTitle">Project Title</h3>
+        <div class="drawer-role" id="drawerRole">Role</div>
+      </div>
+      <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Close drawer">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-summary" id="drawerSummary"></p>
+      <ul class="drawer-highlights" id="drawerHighlights"></ul>
+      <div class="drawer-actions" id="drawerActions"></div>
+    </div>
+  </aside>
+
+  <!-- USE MY PHOTOS MODAL -->
+  <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="photo-modal-head">
+      <h3 id="photoModalTitle">Customize Wall Photos</h3>
+      <button class="drawer-close" id="closePhotoModalBtn" type="button" aria-label="Close modal">×</button>
+    </div>
+    <p class="photo-modal-desc">
+      Upload your own room photos to blend subtly behind any of the 4 walls. Photos stay saved locally in your browser.
+    </p>
+    <div class="photo-upload-list">
+      <div class="photo-upload-row">
+        <span><strong>Wall 1:</strong> Desk View (0°)</span>
+        <div class="photo-row-actions">
+          <button class="clear-photo-btn" data-wall-clear="0" type="button" hidden>Clear</button>
+          <label class="upload-label">Choose Photo<input type="file" accept="image/*" data-wall-upload="0" /></label>
+        </div>
+      </div>
+      <div class="photo-upload-row">
+        <span><strong>Wall 2:</strong> Work Door (90°)</span>
+        <div class="photo-row-actions">
+          <button class="clear-photo-btn" data-wall-clear="1" type="button" hidden>Clear</button>
+          <label class="upload-label">Choose Photo<input type="file" accept="image/*" data-wall-upload="1" /></label>
+        </div>
+      </div>
+      <div class="photo-upload-row">
+        <span><strong>Wall 3:</strong> Guitar Wall (180°)</span>
+        <div class="photo-row-actions">
+          <button class="clear-photo-btn" data-wall-clear="2" type="button" hidden>Clear</button>
+          <label class="upload-label">Choose Photo<input type="file" accept="image/*" data-wall-upload="2" /></label>
+        </div>
+      </div>
+      <div class="photo-upload-row">
+        <span><strong>Wall 4:</strong> Contact Lounge (270°)</span>
+        <div class="photo-row-actions">
+          <button class="clear-photo-btn" data-wall-clear="3" type="button" hidden>Clear</button>
+          <label class="upload-label">Choose Photo<input type="file" accept="image/*" data-wall-upload="3" /></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+.vercel/
+
+# Logs & env
+*.log
+.env
+.env.local
