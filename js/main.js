@@ -78,6 +78,14 @@
     goToWall(2);
   });
 
+  document.querySelectorAll('[data-go-wall]').forEach((btn) => {
+    btn.addEventListener('click', () => goToWall(Number(btn.dataset.goWall)));
+  });
+
+  document.getElementById('wbWakeTvBtn').addEventListener('click', () => {
+    document.getElementById('philipsTv').click();
+  });
+
   window.addEventListener('hashchange', () => {
     goToWall(wallIndexFromHash(), false);
   });

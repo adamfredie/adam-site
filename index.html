@@ -8,10 +8,10 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Cpath d='M16 46L32 16L48 46H40L32 30L24 46H16Z' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <script defer src="js/data.js"></script>
-  <script defer src="js/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <script defer src="js/data.js?v=2"></script>
+  <script defer src="js/main.js?v=2"></script>
 </head>
 <body>
   <!-- TOP HUD BAR -->
@@ -92,10 +92,41 @@
         <!-- Center Desk Stage -->
         <div class="desk-stage">
           <div class="hero-header">
-            <span class="hero-badge">0° · Desk View</span>
+            <span class="hero-badge">ADAM'S THINKING SPACE</span>
             <h1 class="hero-title">Hi, I’m Adam.</h1>
-            <p class="hero-subtitle">Welcome to my office</p>
-            <div class="swipe-hint">← Swipe, drag, or use arrow keys to look around →</div>
+            <p class="hero-subtitle">Welcome to my virtual office</p>
+            <div class="swipe-hint">You're in a digital version of a real room. ← Swipe, click, look around →</div>
+
+            <!-- Wall-Mounted Whiteboard Navigation Menu -->
+            <nav class="whiteboard-menu" aria-label="Room directory whiteboard">
+              <div class="whiteboard-grid">
+                <button class="wb-item" type="button" data-go-wall="1">
+                  <span class="wb-num">01</span>
+                  <span class="wb-label">Work Door</span>
+                  <span class="wb-arrow">→</span>
+                </button>
+                <button class="wb-item" type="button" data-go-wall="2">
+                  <span class="wb-num">02</span>
+                  <span class="wb-label">Guitar Wall</span>
+                  <span class="wb-arrow">→</span>
+                </button>
+                <button class="wb-item" type="button" data-go-wall="3">
+                  <span class="wb-num">03</span>
+                  <span class="wb-label">Contact</span>
+                  <span class="wb-arrow">→</span>
+                </button>
+                <button class="wb-item" type="button" id="wbWakeTvBtn">
+                  <span class="wb-num">04</span>
+                  <span class="wb-label">Now Working On</span>
+                  <span class="wb-arrow">↗</span>
+                </button>
+              </div>
+              <div class="whiteboard-tray" aria-hidden="true">
+                <span class="wb-marker wb-marker-black"></span>
+                <span class="wb-marker wb-marker-amber"></span>
+                <span class="wb-eraser"></span>
+              </div>
+            </nav>
           </div>
 
           <div class="desk-assembly">
