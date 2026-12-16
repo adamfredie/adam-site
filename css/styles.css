@@ -272,7 +272,7 @@ button:focus-visible,
   position: absolute;
   top: var(--ceiling-h);
   bottom: calc(var(--rug-h) + var(--baseboard-h));
-  width: clamp(54px, 12vw, 155px);
+  width: clamp(44px, 23vw, 315px);
   z-index: 4;
   pointer-events: none;
   background:
@@ -388,43 +388,132 @@ button:focus-visible,
 }
 
 .art-frame {
-  width: clamp(44px, 6.8vw, 62px);
-  height: clamp(56px, 8.6vw, 80px);
+  width: clamp(52px, 7.6vw, 76px);
+  height: clamp(68px, 9.8vw, 98px);
   background: #1c1917;
   padding: 4px;
   border-radius: 3px;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
 }
 
 .art-frame-inner {
   width: 100%;
   height: 100%;
   border-radius: 1px;
+  overflow: hidden;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .art-red {
-  background: linear-gradient(135deg, #450a0a 0%, #991b1b 55%, #1c1917 100%);
-}
-
-.art-red-ring {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid rgba(252, 165, 165, 0.75);
+  background: #2a0606;
 }
 
 .art-blue {
-  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0284c7 100%);
+  background: #020617;
 }
 
-.art-blue-orb {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: rgba(147, 197, 253, 0.45);
+.poster-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Harry Potter style living painting animations */
+.aot-titan {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: titanPeek 5.6s ease-in-out infinite;
+}
+
+.aot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: portraitBlink 4.8s ease-in-out infinite;
+}
+
+.aot-steam {
+  animation: steamRise 4.2s ease-in-out infinite;
+}
+
+.aot-scout {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: scoutSwing 3.4s ease-in-out infinite;
+}
+
+.akaza-compass {
+  transform-box: fill-box;
+  transform-origin: 35px 48px;
+  animation: compassSpin 14s linear infinite;
+}
+
+.akaza-body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: akazaStance 4.4s ease-in-out infinite;
+}
+
+.akaza-fist {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: akazaPunch 4.4s ease-in-out infinite;
+}
+
+.akaza-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: portraitBlink 5.4s ease-in-out infinite 1.2s;
+}
+
+.akaza-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: auraPulse 2.6s ease-out infinite;
+}
+
+@keyframes titanPeek {
+  0%, 100% { transform: translateY(4px) rotate(-1.5deg); }
+  35% { transform: translateY(-4px) rotate(2.5deg); }
+  70% { transform: translateY(-1px) rotate(-2.5deg); }
+}
+
+@keyframes scoutSwing {
+  0%, 100% { transform: translate(-5px, 2px) rotate(-9deg); }
+  50% { transform: translate(10px, -6px) rotate(9deg); }
+}
+
+@keyframes steamRise {
+  0%, 100% { transform: translateY(3px); opacity: 0.6; }
+  50% { transform: translateY(-7px); opacity: 1; }
+}
+
+@keyframes compassSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes akazaStance {
+  0%, 100% { transform: translateX(-3px) translateY(0) rotate(-2.5deg); }
+  45% { transform: translateX(3px) translateY(-2.5px) rotate(2.5deg); }
+  75% { transform: translateX(-1px) translateY(-1px) rotate(-1deg); }
+}
+
+@keyframes akazaPunch {
+  0%, 62%, 100% { transform: translate(0, 0) scale(1); }
+  78% { transform: translate(-5px, -4px) scale(1.22); }
+}
+
+@keyframes auraPulse {
+  0% { transform: scale(0.78); opacity: 0.85; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes portraitBlink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94% { transform: scaleY(0.12); }
 }
 
 .polaroid-cluster {
@@ -626,6 +715,18 @@ button:focus-visible,
   pointer-events: none;
 }
 
+/* Beyerdynamic DT 770 Pro hanging on right corner of table */
+.dt770-headphones {
+  position: absolute;
+  right: 2px;
+  top: -11px;
+  width: 44px;
+  height: 56px;
+  z-index: 16;
+  pointer-events: none;
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.28));
+}
+
 /* Restored Chair with Brown Hoodie + Office Chair Legs */
 .desk-under {
   position: relative;
@@ -693,12 +794,12 @@ button:focus-visible,
   transform: rotate(7deg);
 }
 
-/* Acoustic Guitar leaning left */
+/* Acoustic Guitar on Stand near left desk */
 .acoustic-guitar {
   position: absolute;
-  left: clamp(64px, 14vw, 175px);
-  bottom: calc(var(--rug-h) + var(--baseboard-h) - 4px);
-  width: clamp(54px, 8vw, 76px);
+  left: clamp(52px, 19.5vw, 272px);
+  bottom: calc(var(--rug-h) + var(--baseboard-h) - 2px);
+  width: clamp(62px, 8.5vw, 84px);
   z-index: 9;
   pointer-events: none;
   filter: drop-shadow(4px 6px 10px rgba(0, 0, 0, 0.22));
@@ -1747,8 +1848,13 @@ button:focus-visible,
   }
 
   .acoustic-guitar {
-    left: 46px;
-    width: 42px;
+    left: 44px;
+    width: 46px;
+  }
+
+  .art-frame {
+    width: clamp(46px, 12vw, 58px);
+    height: clamp(60px, 16vw, 76px);
   }
 
   .tv-mount-wrap {
@@ -1762,9 +1868,16 @@ button:focus-visible,
   }
 
   .floral-vase {
-    right: 4%;
+    right: 12%;
     width: 26px;
     height: 40px;
+  }
+
+  .dt770-headphones {
+    right: -6px;
+    top: -9px;
+    width: 32px;
+    height: 42px;
   }
 
   .tv-status-item {
@@ -1825,7 +1938,16 @@ button:focus-visible,
 
   .fan-blades,
   .heater-glow,
-  .guitar-btn.is-strumming {
+  .guitar-btn.is-strumming,
+  .aot-titan,
+  .aot-eyes,
+  .aot-steam,
+  .aot-scout,
+  .akaza-compass,
+  .akaza-body,
+  .akaza-fist,
+  .akaza-eyes,
+  .akaza-aura {
     animation: none;
   }
 }
