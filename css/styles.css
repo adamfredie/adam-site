@@ -641,7 +641,7 @@ button:focus-visible,
 /* Enlarged, Elevated Wall-Mounted Philips TV */
 .tv-mount-wrap {
   position: relative;
-  margin-bottom: clamp(12px, 2vh, 18px);
+  margin-bottom: clamp(32px, 4.6vh, 42px);
   z-index: 12;
 }
 
@@ -853,6 +853,19 @@ button:focus-visible,
   height: 40px;
   z-index: 13;
   pointer-events: none;
+}
+
+/* Laptop (Centered on desk bar) */
+.desk-laptop {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% - 1px);
+  width: clamp(54px, 7.2vw, 72px);
+  height: clamp(28px, 3.8vh, 34px);
+  z-index: 13;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
 }
 
 /* Dried Florals in Vase (Right on desk) */
@@ -2281,6 +2294,11 @@ a.contact-card {
     left: 4%;
     width: 22px;
     height: 32px;
+  }
+
+  .desk-laptop {
+    width: 56px;
+    height: 27px;
   }
 
   .floral-vase {
