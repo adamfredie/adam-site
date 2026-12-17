@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=2" />
-  <script defer src="js/data.js?v=2"></script>
-  <script defer src="js/main.js?v=2"></script>
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <script defer src="js/data.js?v=3"></script>
+  <script defer src="js/main.js?v=3"></script>
 </head>
 <body>
   <!-- TOP HUD BAR -->
@@ -50,6 +50,60 @@
         <!-- Damask Curtains Left & Right -->
         <div class="curtain left"></div>
         <div class="curtain right"></div>
+
+        <!-- Animated Office Cat in front of Left Curtain -->
+        <button class="office-cat" id="officeCatBtn" type="button" title="Pet the office cat" aria-label="Animated office cat sitting in front of left curtain">
+          <svg class="cat-svg" viewBox="0 0 92 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Floor shadow -->
+            <ellipse cx="44" cy="91" rx="28" ry="4" fill="rgba(28, 25, 23, 0.22)"/>
+            <!-- Swaying curled tail -->
+            <g class="cat-tail">
+              <path d="M58 80C76 80 84 68 80 54C78 47 71 48 72 54C73 62 68 70 57 72Z" fill="#ea580c" stroke="#9a3412" stroke-width="1.5"/>
+              <path d="M77 50C79 49 81 52 80 56" stroke="#fff7ed" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <!-- Seated cat body -->
+            <g class="cat-body">
+              <path d="M24 88C22 64 29 46 44 46C59 46 66 64 64 88Z" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/>
+              <!-- Cream chest patch -->
+              <ellipse cx="44" cy="70" rx="10" ry="15" fill="#fff7ed"/>
+              <!-- Front paws -->
+              <ellipse cx="36" cy="87" rx="5.5" ry="3.8" fill="#fff7ed" stroke="#9a3412" stroke-width="1.2"/>
+              <ellipse cx="52" cy="87" rx="5.5" ry="3.8" fill="#fff7ed" stroke="#9a3412" stroke-width="1.2"/>
+              <!-- Collar & brass bell -->
+              <path d="M33 49C39 53 49 53 55 49" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="44" cy="53.5" r="2.8" fill="#fbbf24" stroke="#92400e" stroke-width="0.9"/>
+            </g>
+            <!-- Cat Head & Ears -->
+            <g class="cat-head">
+              <!-- Left Ear -->
+              <path d="M26 32L24 14L38 24Z" fill="#f97316" stroke="#9a3412" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M27.5 28L26.5 19L34 25Z" fill="#fecdd3"/>
+              <!-- Right Ear (animated twitch) -->
+              <g class="cat-ear-r">
+                <path d="M62 32L64 14L50 24Z" fill="#f97316" stroke="#9a3412" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M60.5 28L61.5 19L54 25Z" fill="#fecdd3"/>
+              </g>
+              <!-- Head circle -->
+              <ellipse cx="44" cy="35" rx="19" ry="16" fill="#fb923c" stroke="#9a3412" stroke-width="1.6"/>
+              <!-- Tabby forehead stripes -->
+              <path d="M40 21V26M44 20V27M48 21V26" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Cream muzzle -->
+              <ellipse cx="44" cy="41" rx="8.5" ry="5.5" fill="#fff7ed"/>
+              <!-- Blinking green eyes -->
+              <g class="cat-eyes">
+                <ellipse cx="36.5" cy="34" rx="2.7" ry="2.8" fill="#14532d"/>
+                <ellipse cx="51.5" cy="34" rx="2.7" ry="2.8" fill="#14532d"/>
+                <circle cx="37.4" cy="33" r="1" fill="#ffffff"/>
+                <circle cx="52.4" cy="33" r="1" fill="#ffffff"/>
+              </g>
+              <!-- Pink nose & smile -->
+              <polygon points="44,40 42,38 46,38" fill="#fb7185"/>
+              <path d="M41 42C42.5 43.5 44 42.5 44 41C44 42.5 45.5 43.5 47 42" stroke="#9a3412" stroke-width="1.2" stroke-linecap="round"/>
+              <!-- Whiskers -->
+              <path d="M29 38L20 37M29 41L20 42M59 38L68 37M59 41L68 42" stroke="#fff7ed" stroke-width="1" stroke-linecap="round" opacity="0.9"/>
+            </g>
+          </svg>
+        </button>
 
         <!-- Ambient Heater Glow -->
         <div class="heater-ambient" id="heaterAmbient"></div>
@@ -94,7 +148,7 @@
           <div class="hero-header">
             <span class="hero-badge">ADAM'S THINKING SPACE</span>
             <h1 class="hero-title">Hi, I’m Adam.</h1>
-            <p class="hero-subtitle">Welcome to my virtual office</p>
+            <p class="hero-subtitle">Marketer, video producer, entrepreneur, musician.</p>
             <div class="swipe-hint">You're in a digital version of a real room. ← Swipe, click, look around →</div>
 
             <!-- Wall-Mounted Whiteboard Navigation Menu -->

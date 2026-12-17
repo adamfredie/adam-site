@@ -272,7 +272,7 @@ button:focus-visible,
   position: absolute;
   top: var(--ceiling-h);
   bottom: calc(var(--rug-h) + var(--baseboard-h));
-  width: clamp(44px, 23vw, 315px);
+  width: clamp(36px, calc(50vw - 396px), 340px);
   z-index: 4;
   pointer-events: none;
   background:
@@ -376,7 +376,7 @@ button:focus-visible,
 /* Wall-Mounted Whiteboard Navigation Menu */
 .whiteboard-menu {
   position: relative;
-  margin-top: clamp(8px, 1.4vh, 14px);
+  margin-top: clamp(24px, 4vh, 38px);
   width: min(360px, 84vw);
   background: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
   border: 3px solid #d4d4d8;
@@ -472,7 +472,7 @@ button:focus-visible,
 /* Desk Assembly */
 .desk-assembly {
   position: relative;
-  width: min(560px, 86vw);
+  width: min(512px, 68vw);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -895,24 +895,106 @@ button:focus-visible,
   transform: rotate(7deg);
 }
 
-/* Acoustic Guitar on Stand near left desk */
+/* Animated Office Cat in front of Left Curtain */
+.office-cat {
+  position: absolute;
+  left: clamp(14px, calc((50vw - 396px) * 0.42), 140px);
+  bottom: calc(var(--rug-h) + var(--baseboard-h) - 2px);
+  width: clamp(54px, 6.8vw, 76px);
+  z-index: 16;
+  transition: transform 0.18s ease;
+}
+
+.office-cat:hover {
+  transform: scale(1.04);
+}
+
+.office-cat.is-purring {
+  animation: catPurrJump 0.42s ease;
+}
+
+.cat-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.24));
+}
+
+.cat-tail {
+  transform-box: fill-box;
+  transform-origin: 58px 76px;
+  animation: catTailWag 3.2s ease-in-out infinite;
+}
+
+.cat-body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: catBreathe 3.6s ease-in-out infinite;
+}
+
+.cat-head {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: catHeadTilt 5.5s ease-in-out infinite;
+}
+
+.cat-ear-r {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: catEarTwitch 4.8s ease-in-out infinite;
+}
+
+.cat-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: portraitBlink 5s ease-in-out infinite 0.8s;
+}
+
+@keyframes catTailWag {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes catBreathe {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(1.03) scaleX(0.985); }
+}
+
+@keyframes catHeadTilt {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-1px) rotate(-3deg); }
+  70% { transform: translateY(-0.5px) rotate(3deg); }
+}
+
+@keyframes catEarTwitch {
+  0%, 82%, 90%, 100% { transform: rotate(0deg); }
+  85% { transform: rotate(12deg); }
+  88% { transform: rotate(-3deg); }
+}
+
+@keyframes catPurrJump {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-6px); }
+}
+
+/* Acoustic Guitar on Stand close to left side of desk, in front of white wall */
 .acoustic-guitar {
   position: absolute;
-  left: clamp(52px, 19.5vw, 272px);
+  left: calc(50% - 332px);
   bottom: calc(var(--rug-h) + var(--baseboard-h) - 2px);
-  width: clamp(62px, 8.5vw, 84px);
+  width: clamp(60px, 6.2vw, 72px);
   z-index: 9;
   pointer-events: none;
   filter: drop-shadow(4px 6px 10px rgba(0, 0, 0, 0.22));
 }
 
-/* Glowing Halogen Room Heater (Bottom-Left, Clickable) */
+/* Glowing Halogen Room Heater close to table, in front of white wall */
 .halogen-heater {
   position: absolute;
-  left: clamp(14px, 3vw, 38px);
+  left: calc(50% - 384px);
   bottom: calc(var(--rug-h) + var(--baseboard-h) - 2px);
-  width: clamp(44px, 6.5vw, 58px);
-  height: clamp(118px, 20vh, 165px);
+  width: clamp(40px, 4.2vw, 48px);
+  height: clamp(112px, 18vh, 152px);
   background: linear-gradient(90deg, #a8a29e 0%, #e7e5e4 45%, #78716c 100%);
   border-radius: 6px 6px 3px 3px;
   border: 2px solid #57534e;
@@ -959,7 +1041,7 @@ button:focus-visible,
 
 .heater-ambient {
   position: absolute;
-  left: -30px;
+  left: calc(50% - 470px);
   bottom: var(--rug-h);
   width: 240px;
   height: 260px;
@@ -1937,6 +2019,7 @@ button:focus-visible,
   }
 
   .whiteboard-menu {
+    margin-top: 18px;
     width: min(292px, calc(100vw - 88px));
     padding: 6px 8px 7px;
   }
@@ -1952,20 +2035,35 @@ button:focus-visible,
   }
 
   .desk-assembly {
-    width: min(460px, 68vw);
-    margin-left: 34px;
+    width: min(460px, 60vw);
+    margin-left: 78px;
+  }
+
+  .office-cat {
+    left: 4px;
+    width: 38px;
   }
 
   .halogen-heater {
-    left: 10px;
-    width: 34px;
-    height: 102px;
+    left: 44px;
+    width: 30px;
+    height: 92px;
     padding: 6px 4px;
   }
 
+  .heater-ambient {
+    left: 10px;
+    width: 120px;
+    height: 160px;
+  }
+
   .acoustic-guitar {
-    left: 44px;
-    width: 46px;
+    left: 76px;
+    width: 42px;
+  }
+
+  .philips-tv {
+    width: clamp(210px, 53vw, 290px);
   }
 
   .art-frame {
@@ -2063,7 +2161,12 @@ button:focus-visible,
   .akaza-body,
   .akaza-fist,
   .akaza-eyes,
-  .akaza-aura {
+  .akaza-aura,
+  .cat-tail,
+  .cat-body,
+  .cat-head,
+  .cat-ear-r,
+  .cat-eyes {
     animation: none;
   }
 }

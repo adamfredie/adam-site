@@ -204,6 +204,14 @@
     philipsTv.setAttribute('aria-pressed', String(isAwake));
   });
 
+  const officeCatBtn = document.getElementById('officeCatBtn');
+  officeCatBtn.addEventListener('click', () => {
+    officeCatBtn.classList.remove('is-purring');
+    void officeCatBtn.offsetWidth;
+    officeCatBtn.classList.add('is-purring');
+    showToast('Meow! 🐾');
+  });
+
   /* =========================================================
      WALL 2 INTERACTIONS (DOOR SCROLL HINT & PROJECT DRAWER)
      ========================================================= */
