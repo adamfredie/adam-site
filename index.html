@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=3" />
-  <script defer src="js/data.js?v=3"></script>
-  <script defer src="js/main.js?v=3"></script>
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <script defer src="js/data.js?v=4"></script>
+  <script defer src="js/main.js?v=4"></script>
 </head>
 <body>
   <!-- TOP HUD BAR -->
@@ -303,6 +303,11 @@
 
             <!-- Enlarged, Elevated Wall-Mounted Philips TV -->
             <div class="tv-mount-wrap">
+              <button class="tv-sticky-note" id="floatyStickyBtn" type="button" title="Floaty Note — Chrome Extension built by Adam">
+                <span class="sticky-pin"></span>
+                <strong>Floaty Note</strong>
+                <span>Chrome Ext ↗</span>
+              </button>
               <button class="philips-tv" id="philipsTv" type="button" title="Click to wake Philips monitor" aria-pressed="false">
                 <div class="tv-standby">
                   <span class="tv-brand">PHILIPS</span>
@@ -311,15 +316,15 @@
                 <div class="tv-active-screen">
                   <div class="tv-status-head">
                     <span>● NOW WORKING ON</span>
-                    <span>SRINAGAR · IST</span>
+                    <span>SRINAGAR · DELHI</span>
                   </div>
                   <ul class="tv-status-list">
                     <li class="tv-status-item"><strong>Wazaroo</strong><span>Frozen Wazwan</span></li>
                     <li class="tv-status-item"><strong>GradRight</strong><span>SEO &amp; Graddie AI</span></li>
                     <li class="tv-status-item"><strong>Studio Califate</strong><span>Creative &amp; Reels</span></li>
-                    <li class="tv-status-item"><strong>Loose Puppets</strong><span>“Into Me” Live</span></li>
+                    <li class="tv-status-item"><strong>Loose Puppets</strong><span>“House on Fire”</span></li>
                   </ul>
-                  <div class="tv-status-foot">Click screen to sleep</div>
+                  <div class="tv-status-foot">CS Eng · Web, UX &amp; Video · Click to sleep</div>
                 </div>
                 <span class="tv-led"></span>
               </button>
@@ -416,7 +421,7 @@
           <div class="door-header">
             <span class="hero-badge">Wall 02 · Work Door</span>
             <h2>Pinned to the Door</h2>
-            <p>Scroll down the wooden door to explore all 7 projects. Click any pinned card to open details.</p>
+            <p>Scroll down the wooden door to explore all 11 pinned items. Click any card for details &amp; links.</p>
           </div>
 
           <div class="door-flex-wrap">
@@ -479,6 +484,34 @@
                     <div class="work-card-meta"><span>FLAGSHIP EVENT</span><span>07</span></div>
                     <h3>ShiftED 2026</h3>
                     <p>The Ashok Hotel, New Delhi: Admissions Shark Tank &amp; Ed Loan Arena.</p>
+                  </button>
+
+                  <button class="work-card card-floaty" data-project="floatynote" type="button">
+                    <span class="tape"></span>
+                    <div class="work-card-meta"><span>CHROME EXTENSION</span><span>08</span></div>
+                    <h3>Floaty Note</h3>
+                    <p>Fuss-free floating note-taking extension shipped on the Chrome Web Store.</p>
+                  </button>
+
+                  <button class="work-card card-video" data-project="video" type="button">
+                    <span class="pin pin-red"></span>
+                    <div class="work-card-meta"><span>MEDIA · ADS · PODCASTS</span><span>09</span></div>
+                    <h3>Video, Ads &amp; Podcasts</h3>
+                    <p>Animated Super Mario ad, Meta/Google ads, Tumbling Into Fragments &amp; founder podcasts.</p>
+                  </button>
+
+                  <button class="work-card card-webux" data-project="webux" type="button">
+                    <span class="pin pin-gold"></span>
+                    <div class="work-card-meta"><span>WEB DEV · UX/UI DESIGN</span><span>10</span></div>
+                    <h3>Web &amp; UX/UI Design</h3>
+                    <p>AIESEC EXPA Mobile wireframes, Qbiz India, Roameoo, Buddha in my Backyard &amp; Techaids.</p>
+                  </button>
+
+                  <button class="work-card card-writing" data-project="writing" type="button">
+                    <span class="tape" style="left:28%;"></span>
+                    <div class="work-card-meta"><span>25 ARTICLES · PAST ROLES</span><span>11</span></div>
+                    <h3>Writing &amp; Past Roles</h3>
+                    <p>Volumetree, Net Solutions, ParticleByte &amp; AIESEC—plus case studies, blogs &amp; earlier events.</p>
                   </button>
                 </div>
 
@@ -590,9 +623,11 @@
             </div>
 
             <div class="music-panel-body" id="musicPanelBody">
-              <h3 id="musicBandTitle">Loose Puppets — Indie / Alt-Rock</h3>
-              <p id="musicBandDesc">Lead guitar, songwriting &amp; visualizers. Featuring the single “Into Me”, atmospheric delay-driven riffs, and high-energy live sets.</p>
+              <h3 id="musicBandTitle">Loose Puppets — Alt-Rock (Chandigarh &amp; New Delhi)</h3>
+              <p id="musicBandDesc">Founding member &amp; lead guitarist alongside Vatsal and Arpit. Debut single “House on Fire” (Blue Olive Studio, mastered by Steve Kitch) &amp; “Into Me”—featured in RollingStone India, RockStreet Journal, and Indian Music Diaries.</p>
             </div>
+
+            <div class="music-links" id="musicLinks"></div>
 
             <!-- Interactive Web Audio Ambient Arpeggio Player -->
             <div class="player-bar">
@@ -624,15 +659,24 @@
           <div class="contact-header">
             <span class="hero-badge">Wall 04 · Contact &amp; Lounge</span>
             <h2>Let’s Build Something</h2>
-            <p>Click any card to copy contact details directly to your clipboard.</p>
+            <p>Book a call, open links, or click any detail to copy it straight to your clipboard.</p>
           </div>
 
           <div class="contact-grid">
-            <button class="contact-card" data-copy="caliph@gradright.com" type="button">
-              <div class="contact-tag"><span>Direct Email</span><span>Copy ↗</span></div>
+            <a class="contact-card contact-link-card" href="https://calendly.com/whackyapple" target="_blank" rel="noopener noreferrer">
+              <div class="contact-tag"><span>Schedule</span><span>Book ↗</span></div>
+              <h3>Book a Meeting</h3>
+              <p>calendly.com/whackyapple</p>
+            </a>
+
+            <div class="contact-card contact-email-card">
+              <div class="contact-tag"><span>Direct Email</span><span>Click to copy</span></div>
               <h3>Email</h3>
-              <p>caliph@gradright.com</p>
-            </button>
+              <div class="email-chip-row">
+                <button class="email-chip" data-copy="caliph@gradright.com" type="button">caliph@gradright.com</button>
+                <button class="email-chip" data-copy="whackyapple@gmail.com" type="button">whackyapple@gmail.com</button>
+              </div>
+            </div>
 
             <button class="contact-card" data-copy="@adamcalifate" type="button">
               <div class="contact-tag"><span>Social</span><span>Copy ↗</span></div>
@@ -643,13 +687,19 @@
             <button class="contact-card" data-copy="Studio Califate — Brand campaigns, video reels & market research (caliph@gradright.com)" type="button">
               <div class="contact-tag"><span>Creative Studio</span><span>Copy ↗</span></div>
               <h3>Studio Califate</h3>
-              <p>Brand campaigns, reels &amp; design systems</p>
+              <p>Brand campaigns, reels &amp; research</p>
             </button>
 
             <button class="contact-card" data-copy="Wazaroo — Frozen & retort Kashmiri Wazwan (Srinagar & New Delhi)" type="button">
               <div class="contact-tag"><span>D2C Food</span><span>Copy ↗</span></div>
               <h3>Wazaroo</h3>
-              <p>Frozen &amp; retort Kashmiri Wazwan inquiries</p>
+              <p>Kashmiri Wazwan inquiries</p>
+            </button>
+
+            <button class="contact-card" data-copy="Music & Gigs — Bookings & studio sessions (Loose Puppets / Mozae / Khayaban) · whackyapple@gmail.com" type="button">
+              <div class="contact-tag"><span>Music &amp; Gigs</span><span>Copy ↗</span></div>
+              <h3>Bookings &amp; Sessions</h3>
+              <p>Loose Puppets / Mozae / Khayaban</p>
             </button>
           </div>
 
@@ -684,6 +734,7 @@
     <div class="drawer-body">
       <p class="drawer-summary" id="drawerSummary"></p>
       <ul class="drawer-highlights" id="drawerHighlights"></ul>
+      <div class="drawer-sections" id="drawerSections"></div>
       <div class="drawer-actions" id="drawerActions"></div>
     </div>
   </aside>

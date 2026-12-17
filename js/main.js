@@ -212,6 +212,10 @@
     showToast('Meow! 🐾');
   });
 
+  document.getElementById('floatyStickyBtn').addEventListener('click', () => {
+    openProjectDrawer('floatynote');
+  });
+
   /* =========================================================
      WALL 2 INTERACTIONS (DOOR SCROLL HINT & PROJECT DRAWER)
      ========================================================= */
@@ -235,6 +239,49 @@
       listEl.appendChild(li);
     });
 
+    const sectionsEl = document.getElementById('drawerSections');
+    sectionsEl.innerHTML = '';
+    if (Array.isArray(data.sections)) {
+      data.sections.forEach((section) => {
+        const block = document.createElement('div');
+        const heading = document.createElement('div');
+        heading.className = 'drawer-section-title';
+        heading.textContent = section.heading;
+        block.appendChild(heading);
+
+        const itemsWrap = document.createElement('div');
+        itemsWrap.className = 'drawer-subitems';
+        section.items.forEach((item) => {
+          const link = document.createElement('a');
+          link.className = 'drawer-subitem';
+          link.href = item.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+
+          const textWrap = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = 'drawer-subitem-title';
+          title.textContent = item.title;
+          const meta = document.createElement('div');
+          meta.className = 'drawer-subitem-meta';
+          meta.textContent = item.meta;
+          textWrap.appendChild(title);
+          textWrap.appendChild(meta);
+
+          const arrow = document.createElement('span');
+          arrow.className = 'drawer-subitem-arrow';
+          arrow.textContent = '↗';
+
+          link.appendChild(textWrap);
+          link.appendChild(arrow);
+          itemsWrap.appendChild(link);
+        });
+
+        block.appendChild(itemsWrap);
+        sectionsEl.appendChild(block);
+      });
+    }
+
     const actionsEl = document.getElementById('drawerActions');
     actionsEl.innerHTML = '';
     if (typeof data.jumpToWall === 'number') {
@@ -247,6 +294,18 @@
         goToWall(data.jumpToWall);
       });
       actionsEl.appendChild(btn);
+    }
+
+    if (Array.isArray(data.links)) {
+      data.links.forEach((linkInfo) => {
+        const a = document.createElement('a');
+        a.className = 'drawer-cta-btn';
+        a.href = linkInfo.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = linkInfo.label;
+        actionsEl.appendChild(a);
+      });
     }
 
     projectDrawer.classList.add('is-open');
@@ -436,6 +495,7 @@
   // Ambient Arpeggio Player + Retina Canvas Waveform
   const musicBandTitle = document.getElementById('musicBandTitle');
   const musicBandDesc = document.getElementById('musicBandDesc');
+  const musicLinksEl = document.getElementById('musicLinks');
   const arpTrackLabel = document.getElementById('arpTrackLabel');
   const arpPlayBtn = document.getElementById('arpPlayBtn');
   const waveCanvas = document.getElementById('waveCanvas');
@@ -491,11 +551,26 @@
     musicBandDesc.textContent = band.desc;
     arpTrackLabel.textContent = band.trackLabel;
 
+    musicLinksEl.innerHTML = '';
+    if (Array.isArray(band.links)) {
+      band.links.forEach((item) => {
+        const a = document.createElement('a');
+        a.className = 'music-link-pill';
+        a.href = item.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = item.label;
+        musicLinksEl.appendChild(a);
+      });
+    }
+
     if (arpPlaying) {
       arpStep = 0;
       startArpLoop();
     }
   }
+
+  selectBand('puppets');
 
   document.querySelectorAll('.music-tab').forEach((tab) => {
     tab.addEventListener('click', () => selectBand(tab.dataset.band));
